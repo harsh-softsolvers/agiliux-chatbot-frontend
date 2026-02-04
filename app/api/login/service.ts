@@ -1,3 +1,4 @@
+import { generateUUID } from '@/lib/utils';
 import type { ExternalApiResponse } from './types';
 
 // ============================================================================
@@ -32,8 +33,8 @@ export function getDummyExternalApiResponse(email: string): ExternalApiResponse 
     },
     meta: {
       timestamp: new Date().toISOString(),
-      correlationId: crypto.randomUUID(),
-      requestId: crypto.randomUUID(),
+      correlationId: generateUUID(),
+      requestId: generateUUID(),
       apiVersion: "1.0.0",
     },
   };

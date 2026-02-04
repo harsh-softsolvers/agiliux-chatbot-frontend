@@ -2,9 +2,10 @@
 import type { DeviceSlice } from './slices/device'
 import type { UserSlice } from './slices/user'
 import type { ConversationsSlice } from './slices/conversations'
+import type { MessagesSlice } from './slices/messages'
 
 // Global store type combining all slices
-export type GlobalStore = DeviceSlice & UserSlice & ConversationsSlice
+export type GlobalStore = DeviceSlice & UserSlice & ConversationsSlice & MessagesSlice
 
 // Re-export slice types for convenience
 export type { DeviceSlice, DeviceSliceCreator, DeviceInfo, DeviceState, DeviceType } from './slices/device'

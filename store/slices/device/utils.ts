@@ -1,3 +1,4 @@
+import { generateUUID } from '@/lib/utils'
 import type { DeviceInfo, DeviceType } from './schema'
 
 const DEVICE_INFO_STORAGE_KEY = 'device-info'
@@ -63,7 +64,7 @@ export function generateDeviceInfo(): DeviceInfo {
   const userAgent = typeof window !== 'undefined' ? navigator.userAgent : ''
 
   return {
-    deviceId: crypto.randomUUID(),
+    deviceId: generateUUID(),
     deviceType: detectDeviceType(userAgent),
     os: detectOS(userAgent),
     browser: detectBrowser(userAgent),

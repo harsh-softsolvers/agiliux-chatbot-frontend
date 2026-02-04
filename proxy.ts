@@ -129,17 +129,10 @@ export async function proxy(request: NextRequest) {
   // Check if user has a valid session
   const hasSession = await hasValidSession(request);
 
-  // If user has valid session but tries to access auth routes, redirect to chat
+  // If user has valid session but tries to access auth routes, redirect to home
   if (hasSession && isAuthRoute(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = "/chat";
-    return NextResponse.redirect(url);
-  }
-
-  // If user has valid session and accesses root, redirect to chat
-  if (hasSession && pathname === "/") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/chat";
+    url.pathname = "/";
     return NextResponse.redirect(url);
   }
 

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { GlobalStoreProvider } from "@/store";
 import { UserInitializer } from "@/components/user-initializer";
+import { ChatLayoutWrapper } from "@/components/chat-layout-wrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +32,7 @@ export default function RootLayout({
       >
         <GlobalStoreProvider>
           <UserInitializer />
-          {children}
+          <ChatLayoutWrapper>{children}</ChatLayoutWrapper>
         </GlobalStoreProvider>
       </body>
     </html>

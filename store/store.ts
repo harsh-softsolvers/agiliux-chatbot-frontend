@@ -7,14 +7,17 @@ import {
   createDeviceSlice,
   createUserSlice,
   createConversationsSlice,
+  createMessagesSlice,
 } from "./slices";
-import { getOrCreateDeviceInfo, type DeviceState } from "./slices/device";
+import { getOrCreateDeviceInfo } from "./slices/device";
+import type { DeviceState } from "./slices/device";
 import type { UserState } from "./slices/user";
 import type { ConversationsState } from "./slices/conversations";
+import type { MessagesState } from "./slices/messages";
 
 // Initial state type for hydration
 export type GlobalStoreInitState = Partial<
-  DeviceState & UserState & ConversationsState
+  DeviceState & UserState & ConversationsState & MessagesState
 >;
 
 // Default initial state
@@ -38,6 +41,69 @@ export const defaultInitState: GlobalStoreInitState = {
     },
   },
   conversationData: {},
+  // Messages slice defaults - nested structure
+  chatMessages: {
+    byConversationId: {
+      "convo-1": {
+        ids: [],
+        entities: {
+          "msg-1": {
+            id: "msg-1",
+            conversationId: "convo-1",
+            content: "Hello, team! Welcome to the project kickoff meeting.",
+            type: "text",
+            sender: {
+              id: "user-1",
+              name: "Alice",
+              type: "user",
+            },
+            timestamp: "2026-01-31T07:05:00.000Z",
+            status: "sent",
+            attachments: [],
+            parentId: undefined,
+          },
+          "msg-2": {
+            id: "msg-2",
+            conversationId: "convo-1",
+            content: "Thank you, Alice! Looking forward to collaborating.",
+            type: "text",
+            sender: {
+              id: "user-2",
+              name: "Bob",
+              type: "user",
+            },
+            timestamp: "2026-01-31T07:06:00.000Z",
+            status: "sent",
+            attachments: [],
+            parentId: "msg-1",
+          },
+        },
+        pagination: {
+          hasMore: true,
+          isLoading: false,
+          isLoaded: false,
+        },
+        maxCacheSize: 100,
+        totalCount: undefined,
+      },
+      "convo-2": {
+        ids: [],
+        entities: {},
+        pagination: {
+          hasMore: true,
+          isLoading: false,
+          isLoaded: false,
+        },
+        maxCacheSize: 100,
+        totalCount: undefined,
+      }
+    },
+    activeConversationId: undefined,
+    settings: {
+      defaultMaxCacheSize: 100,
+      inactiveCleanupMinutes: 60,
+    },
+  },
 };
 
 // Store factory function - creates a new store instance per request
@@ -51,6 +117,7 @@ export const createGlobalStore = (
           ...createDeviceSlice(...args),
           ...createUserSlice(...args),
           ...createConversationsSlice(...args),
+          ...createMessagesSlice(...args),
           // Override with initial state for hydration
           ...initState,
         }))

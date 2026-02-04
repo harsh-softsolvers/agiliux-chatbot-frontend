@@ -1,44 +1,88 @@
 "use client";
 
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { ChatInput } from "@/components/chat-input";
-import { useConversation } from "@/store/hooks/conversations";
+import { ChatHeader } from "@/components/chat-header";
+import { useSidebar } from "@/components/sidebar-toggle";
+import { useConversation, useConversationActions } from "@/store/hooks/conversations";
+import { ChatMessageList } from "@/components/ChatMessageList";
+import { useGlobalStore } from "@/store";
 
-export default function ConversationPage() {
+export default function Conversation() {
   const params = useParams();
+  const router = useRouter();
   const conversationId = params.conversationId as string;
-  
-  const { conversation } = useConversation(conversationId);
+  const { toggle } = useSidebar();
+
+  const { meta } = useConversation(conversationId);
+  const { updateConversation, removeConversation } = useConversationActions();
+  const messages = useGlobalStore(store => (store.chatMessages.byConversationId[conversationId]?.entities));
+  const isLoading = useGlobalStore(store => (store.chatMessages.byConversationId[conversationId]?.pagination.isLoading ?? false));
+  const hasMore = useGlobalStore(store => (store.chatMessages.byConversationId[conversationId]?.pagination.hasMore ?? false));
+  const formattedMessages = messages ? Object.values(messages) : [];
+
+  const handleTitleChange = (newTitle: string) => {
+    if (meta) {
+      updateConversation(conversationId, { title: newTitle });
+    }
+  };
+
+  const handleShare = () => {
+    // TODO: Implement share functionality
+    console.log("Share conversation:", conversationId);
+  };
+
+  const handleArchive = () => {
+    // TODO: Implement archive functionality
+    console.log("Archive conversation:", conversationId);
+  };
+
+  const handleAddToFavorites = () => {
+    // TODO: Implement favorites functionality
+    console.log("Add to favorites:", conversationId);
+  };
+
+  const handleDelete = () => {
+    removeConversation(conversationId);
+    router.push("/chat");
+  };
 
   return (
-    <div className="flex-1 flex flex-col">
-      {/* Header with conversation title */}
-      {conversation && (
-        <div className="border-b border-gray-200 px-8 py-4">
-          <h1 className="text-xl font-semibold text-gray-900">
-            {conversation.title}
-          </h1>
-          {conversation.description && (
-            <p className="text-sm text-gray-600 mt-1">
-              {conversation.description}
-            </p>
-          )}
-        </div>
-      )}
+    <>
+      {/* Header */}
+      <ChatHeader
+        conversationId={conversationId}
+        title={meta?.title || "Loading..."}
+        onTitleChange={handleTitleChange}
+        onShare={handleShare}
+        onArchive={handleArchive}
+        onAddToFavorites={handleAddToFavorites}
+        onDelete={handleDelete}
+        onToggleSidebar={toggle}
+      />
 
       {/* Messages Area - TODO: Implement message list */}
-      <div className="flex-1 overflow-y-auto px-8 py-4">
+      {/* <div className="flex-1 overflow-y-auto px-8 py-4">
         <div className="text-center text-gray-500 mt-8">
-          {conversation ? (
-            <p>Conversation: {conversation.title}</p>
+          {meta ? (
+            <p>Conversation: {meta.title}</p>
           ) : (
             <p>Loading conversation...</p>
           )}
         </div>
-      </div>
+      </div> */}
+
+      {/* <ConversationPage conversationId={conversationId} /> */}
+      <ChatMessageList
+        conversationId={conversationId}
+        messages={formattedMessages}
+        isLoading={isLoading}
+        hasMore={hasMore}
+        className="flex-1"
+      />
 
       {/* Chat Input at bottom */}
-      <div className="border-t border-gray-200 px-8 py-4">
+      <div className="px-4 md:px-8 py-4">
         <div className="max-w-5xl mx-auto">
           <ChatInput
             // onSubmit={handleSubmit}
@@ -46,6 +90,6 @@ export default function ConversationPage() {
           />
         </div>
       </div>
-    </div>
+    </>
   );
 }

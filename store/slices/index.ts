@@ -37,3 +37,17 @@ export type {
   ConversationSettings,
   ConversationSummary,
 } from './conversations'
+
+// Messages slice
+export { createMessagesSlice } from './messages'
+export type {
+  MessagesSlice,
+  MessagesSliceCreator,
+  MessagesState,
+  MessagesActions,
+  Message,
+  MessageSender,
+  MessageAttachment,
+  MessageStatus,
+  MessageType
+} from './messages'

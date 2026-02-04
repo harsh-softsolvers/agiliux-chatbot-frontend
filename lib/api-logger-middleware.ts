@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { logger } from "@/lib/logger";
+import { generateUUID } from "./utils";
 
 /**
  * Type definition for API route handler
@@ -126,7 +127,7 @@ export function withApiLogger(
 ): ApiHandler {
   return async (request: NextRequest, context?: { params?: Promise<Record<string, string | string[]>> | Record<string, string | string[]> }) => {
     const startTime = Date.now();
-    const requestId = crypto.randomUUID();
+    const requestId = generateUUID();
     
     // Extract request details
     const requestDetails = await extractRequestDetails(request);

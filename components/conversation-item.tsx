@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, MoreVertical, Pencil, Archive, Trash2 } from "lucide-react";
+import { MoreVertical, Archive, Trash2, Star } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -51,10 +51,9 @@ export function ConversationItem({
       className={`
         group relative flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer
         transition-colors duration-200
-        ${
-          isActive
-            ? "bg-accent shadow-sm text-gray-900"
-            : "hover:bg-gray-100 text-gray-700 "
+        ${isActive
+          ? "bg-accent shadow-sm text-gray-900"
+          : "hover:bg-gray-100 text-gray-700 "
         }
       `}
     >
@@ -84,13 +83,13 @@ export function ConversationItem({
               <MoreVertical className="w-4 h-4 text-gray-600 hover:text-gray-900" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuItem onClick={handleEdit}>
-                <Pencil className="w-4 h-4 mr-2" />
-                Edit
-              </DropdownMenuItem>
               <DropdownMenuItem onClick={handleArchive}>
                 <Archive className="w-4 h-4 mr-2" />
                 Archive
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleEdit}>
+                <Star className="w-4 h-4 mr-2" />
+                Add to Favorites
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
